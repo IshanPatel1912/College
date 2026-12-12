@@ -1,6 +1,9 @@
 #include <stdio.h>
 #include <string.h>
 
+#define MAX_STUDENTS 50
+#define DEFAULT_STUDENTS 5
+
 void printHeader() {
     printf("===================================================\n");
     printf("  Name   : Ishan Patel                             \n");
@@ -17,12 +20,20 @@ struct student {
 int main() {
     printHeader();
 
-    int i = 0;
-    struct student s[5];
+    int n;
+    printf("Enter number of students (press 0 for default %d): ", DEFAULT_STUDENTS);
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        n = DEFAULT_STUDENTS;
+    }
+    if (n > MAX_STUDENTS) {
+        n = MAX_STUDENTS;
+    }
+
+    struct student s[n];
 
     //------- Taking The data -------
-    printf("--- Enter Details for 5 Students ---\n");
-    for(i = 0; i < 5; i++) {
+    printf("\n--- Enter Details for %d Students ---\n", n);
+    for (int i = 0; i < n; i++) {
         printf("\nStudent %d:\n", i + 1);
         printf("  Enter Name    : ");
         scanf(" %[^\n]", s[i].name);
@@ -38,7 +49,7 @@ int main() {
     printf("\n============================================================\n");
     printf("                 STUDENT RECORDS DISPLAY                    \n");
     printf("============================================================\n");
-    for(i = 0; i < 5; i++) {
+    for (int i = 0; i < n; i++) {
         printf("Student %d:\n", i + 1);
         printf("  Name    : %s\n", s[i].name);
         printf("  Roll No : %d\n", s[i].rollnum);

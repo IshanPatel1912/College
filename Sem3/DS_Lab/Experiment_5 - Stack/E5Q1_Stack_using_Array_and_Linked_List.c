@@ -50,7 +50,7 @@ int popArray(struct ArrayStack* s) {
 
 int peekArray(struct ArrayStack* s) {
     if (isArrayStackEmpty(s)) {
-        printf("  [Array Stack] Stack is empty.\n");
+        printf("  [Array Stack] Stack is empty!\n");
         return -1;
     }
     return s->items[s->top];
@@ -61,7 +61,7 @@ void displayArrayStack(struct ArrayStack* s) {
         printf("  [Array Stack] Stack is empty.\n");
         return;
     }
-    printf("  [Array Stack] Top -> ");
+    printf("  [Array Stack] Elements (Top -> Bottom): ");
     for (int i = s->top; i >= 0; i--) {
         printf("[%d] ", s->items[i]);
     }
@@ -80,16 +80,16 @@ bool isListEmpty(struct Node* top) {
     return top == NULL;
 }
 
-void pushList(struct Node** top_ref, int value) {
+void pushList(struct Node** top_ref, int val) {
     struct Node* new_node = (struct Node*)malloc(sizeof(struct Node));
     if (new_node == NULL) {
-        printf("  [List Stack] Heap Overflow! Cannot allocate memory.\n");
-        return;
+        printf("Memory allocation failed!\n");
+        exit(1);
     }
-    new_node->data = value;
+    new_node->data = val;
     new_node->next = *top_ref;
     *top_ref = new_node;
-    printf("  [List Stack] Pushed %d onto Linked List Stack\n", value);
+    printf("  [List Stack] Pushed %d\n", val);
 }
 
 int popList(struct Node** top_ref) {
@@ -98,15 +98,15 @@ int popList(struct Node** top_ref) {
         return -1;
     }
     struct Node* temp = *top_ref;
-    int popped_value = temp->data;
+    int val = temp->data;
     *top_ref = (*top_ref)->next;
     free(temp);
-    return popped_value;
+    return val;
 }
 
 int peekList(struct Node* top) {
     if (isListEmpty(top)) {
-        printf("  [List Stack] Stack is empty.\n");
+        printf("  [List Stack] Stack is empty!\n");
         return -1;
     }
     return top->data;
@@ -164,10 +164,53 @@ int main() {
     printf("  Popped: %d\n", popList(&lStack));
     displayListStack(lStack);
 
+    // Interactive stack testing
+    printf("\n============================================================\n");
+    printf("--- Interactive Dynamic Stack Testing ---\n");
+    printf("Would you like to interactively test stack operations? (1: Yes, 0: No): ");
+    int choice;
+    if (scanf("%d", &choice) == 1 && choice == 1) {
+        int opt, val;
+        do {
+            printf("\nOptions: 1: Push (Array) | 2: Pop (Array) | 3: Push (List) | 4: Pop (List) | 5: Display | 6: Exit\n");
+            printf("Enter option (1-6): ");
+            if (scanf("%d", &opt) != 1) break;
+
+            switch (opt) {
+                case 1:
+                    printf("Enter value to push (Array Stack): ");
+                    scanf("%d", &val);
+                    pushArray(&aStack, val);
+                    break;
+                case 2:
+                    printf("Popped from Array Stack: %d\n", popArray(&aStack));
+                    break;
+                case 3:
+                    printf("Enter value to push (List Stack): ");
+                    scanf("%d", &val);
+                    pushList(&lStack, val);
+                    break;
+                case 4:
+                    printf("Popped from List Stack: %d\n", popList(&lStack));
+                    break;
+                case 5:
+                    displayArrayStack(&aStack);
+                    displayListStack(lStack);
+                    break;
+                case 6:
+                    printf("Exiting interactive stack test.\n");
+                    break;
+                default:
+                    printf("Invalid option.\n");
+            }
+        } while (opt != 6);
+    }
+
+    // Clean up allocated memory
     while (!isListEmpty(lStack)) {
         popList(&lStack);
     }
-    printf("------------------------------------------------------------\n");
+    printf("============================================================\n");
 
     return 0;
 }

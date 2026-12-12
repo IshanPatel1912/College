@@ -59,8 +59,9 @@ int dequeue(struct Queue* q) {
     if (q->front == NULL) {
         q->rear = NULL;
     }
+
+    printf(">> Dequeued [%d] from Linked List Queue\n", val);
     free(temp);
-    printf(">> Dequeued [%d]\n", val);
     return val;
 }
 
@@ -107,7 +108,7 @@ int main() {
     struct Queue q;
     initQueue(&q);
 
-    printf("--- Performing Linked List Queue Operations ---\n");
+    printf("--- Demonstration: Linked List Queue Operations ---\n");
     enqueue(&q, 100);
     enqueue(&q, 200);
     enqueue(&q, 300);
@@ -123,8 +124,46 @@ int main() {
 
     printf("\nFront Element : %d\n", getFront(&q));
     printf("Rear Element  : %d\n", getRear(&q));
-    printf("============================================================\n");
 
+    // Interactive dynamic queue testing
+    printf("\n--- Interactive Dynamic Queue Mode ---\n");
+    printf("Would you like to test interactive operations? (1: Yes, 0: No): ");
+    int choice;
+    if (scanf("%d", &choice) == 1 && choice == 1) {
+        int opt, val;
+        do {
+            printf("\nOptions: 1: Enqueue | 2: Dequeue | 3: Get Front | 4: Get Rear | 5: Display | 6: Exit\n");
+            printf("Enter option (1-6): ");
+            if (scanf("%d", &opt) != 1) break;
+
+            switch (opt) {
+                case 1:
+                    printf("Enter value to enqueue: ");
+                    scanf("%d", &val);
+                    enqueue(&q, val);
+                    break;
+                case 2:
+                    dequeue(&q);
+                    break;
+                case 3:
+                    printf("Front: %d\n", getFront(&q));
+                    break;
+                case 4:
+                    printf("Rear: %d\n", getRear(&q));
+                    break;
+                case 5:
+                    display(&q);
+                    break;
+                case 6:
+                    printf("Exiting interactive mode.\n");
+                    break;
+                default:
+                    printf("Invalid option.\n");
+            }
+        } while (opt != 6);
+    }
+
+    printf("============================================================\n");
     freeQueue(&q);
     return 0;
 }

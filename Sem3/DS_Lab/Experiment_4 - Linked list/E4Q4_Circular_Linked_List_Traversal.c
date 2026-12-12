@@ -73,7 +73,8 @@ int main() {
 
     struct Node* head = NULL;
 
-    printf("Inserting nodes into Circular Linked List: 10, 20, 30, 40\n");
+    printf("--- Demonstration of Circular Linked List ---\n");
+    printf("Inserting default nodes: 10, 20, 30, 40\n");
     append(&head, 10);
     append(&head, 20);
     append(&head, 30);
@@ -84,11 +85,26 @@ int main() {
     traverse(head);
     printf("------------------------------------------------------------\n");
 
-    printf("\nAdding another node: 50\n");
+    printf("\nAdding demonstration node: 50\n");
     append(&head, 50);
     printf("Updated Traversal:\n");
     traverse(head);
 
+    // Dynamic node addition
+    printf("\n--- Interactive Append Mode ---\n");
+    printf("Would you like to append custom values? (1: Yes, 0: No): ");
+    int choice;
+    if (scanf("%d", &choice) == 1 && choice == 1) {
+        int val;
+        printf("Enter values to append into Circular List (enter -999 to stop):\n");
+        while (scanf("%d", &val) == 1 && val != -999) {
+            append(&head, val);
+            printf(">> Appended [%d]. Current Traversal: ", val);
+            traverse(head);
+        }
+    }
+
+    printf("============================================================\n");
     freeCircularList(&head);
     return 0;
 }

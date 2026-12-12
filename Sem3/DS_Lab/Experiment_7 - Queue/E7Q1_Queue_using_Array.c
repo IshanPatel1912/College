@@ -65,20 +65,20 @@ int getRear() {
 
 void display() {
     if (isEmpty()) {
-        printf("Queue State: [Empty]\n");
+        printf(">> Queue is empty.\n");
         return;
     }
-    printf("Queue State: Front -> ");
+    printf(">> Queue Elements: ");
     for (int i = front; i <= rear; i++) {
         printf("[%d] ", queue[i]);
     }
-    printf("<- Rear\n");
+    printf("\n");
 }
 
 int main() {
     printHeader();
 
-    printf("--- Performing Queue Operations ---\n");
+    printf("--- Demonstration: Queue Operations ---\n");
     enqueue(10);
     enqueue(20);
     enqueue(30);
@@ -94,9 +94,43 @@ int main() {
     dequeue();
     display();
 
-    printf("\nFront Element : %d\n", getFront());
-    printf("Rear Element  : %d\n", getRear());
-    printf("============================================================\n");
+    printf("\n--- Interactive Dynamic Queue Mode ---\n");
+    printf("Would you like to test interactive queue operations? (1: Yes, 0: No): ");
+    int choice;
+    if (scanf("%d", &choice) == 1 && choice == 1) {
+        int opt, val;
+        do {
+            printf("\nOptions: 1: Enqueue | 2: Dequeue | 3: Get Front | 4: Get Rear | 5: Display | 6: Exit\n");
+            printf("Enter option (1-6): ");
+            if (scanf("%d", &opt) != 1) break;
 
+            switch (opt) {
+                case 1:
+                    printf("Enter value to enqueue: ");
+                    scanf("%d", &val);
+                    enqueue(val);
+                    break;
+                case 2:
+                    dequeue();
+                    break;
+                case 3:
+                    printf("Front: %d\n", getFront());
+                    break;
+                case 4:
+                    printf("Rear: %d\n", getRear());
+                    break;
+                case 5:
+                    display();
+                    break;
+                case 6:
+                    printf("Exiting interactive queue.\n");
+                    break;
+                default:
+                    printf("Invalid option.\n");
+            }
+        } while (opt != 6);
+    }
+
+    printf("============================================================\n");
     return 0;
 }

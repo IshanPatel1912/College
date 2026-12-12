@@ -59,14 +59,12 @@ void insertLast(int val) {
 }
 
 // c. deleteFront(): Deletes an item from the front of Deque
-void deleteFront() {
+int deleteFront() {
     if (isEmpty()) {
         printf(">> [Underflow] Deque is Empty! Cannot delete from front.\n");
-        return;
+        return -1;
     }
     int val = deque[front];
-    printf(">> Deleted [%d] from Front.\n", val);
-
     if (front == rear) {
         front = -1;
         rear = -1;
@@ -75,17 +73,17 @@ void deleteFront() {
     } else {
         front++;
     }
+    printf(">> Deleted [%d] from Front.\n", val);
+    return val;
 }
 
 // d. deleteLast(): Deletes an item from the rear of Deque
-void deleteLast() {
+int deleteLast() {
     if (isEmpty()) {
         printf(">> [Underflow] Deque is Empty! Cannot delete from rear.\n");
-        return;
+        return -1;
     }
     int val = deque[rear];
-    printf(">> Deleted [%d] from Rear.\n", val);
-
     if (front == rear) {
         front = -1;
         rear = -1;
@@ -94,26 +92,29 @@ void deleteLast() {
     } else {
         rear--;
     }
+    printf(">> Deleted [%d] from Rear.\n", val);
+    return val;
 }
 
 void display() {
     if (isEmpty()) {
-        printf("Deque State: [Empty]\n");
+        printf(">> Deque is Empty.\n");
         return;
     }
-    printf("Deque State: Front -> ");
+    printf(">> Deque Elements: ");
     int i = front;
-    while (1) {
+    while (true) {
         printf("[%d] ", deque[i]);
         if (i == rear) break;
         i = (i + 1) % SIZE;
     }
-    printf("<- Rear\n");
+    printf(" (Front: %d, Rear: %d)\n", front, rear);
 }
 
 int main() {
     printHeader();
 
+    printf("--- Demonstration: Deque Operations ---\n");
     printf("--- 1. Testing insertFront and insertLast ---\n");
     insertLast(10);
     insertLast(20);
@@ -123,13 +124,56 @@ int main() {
     display();
 
     printf("\n--- 2. Testing Overflow ---\n");
-    insertLast(99);
+    insertLast(40); // Overflow test
 
     printf("\n--- 3. Testing deleteFront and deleteLast ---\n");
     deleteFront();
-    display();
     deleteLast();
     display();
+
+    printf("\n--- 4. Wrapping around circular buffer ---\n");
+    insertFront(99);
+    display();
+
+    // Interactive testing option
+    printf("\n--- Interactive Dynamic Deque Mode ---\n");
+    printf("Would you like to perform custom Deque operations? (1: Yes, 0: No): ");
+    int choice;
+    if (scanf("%d", &choice) == 1 && choice == 1) {
+        int opt, val;
+        do {
+            printf("\nOptions: 1: Insert Front | 2: Insert Last | 3: Delete Front | 4: Delete Last | 5: Display | 6: Exit\n");
+            printf("Enter option (1-6): ");
+            if (scanf("%d", &opt) != 1) break;
+
+            switch (opt) {
+                case 1:
+                    printf("Enter value for Front: ");
+                    scanf("%d", &val);
+                    insertFront(val);
+                    break;
+                case 2:
+                    printf("Enter value for Last: ");
+                    scanf("%d", &val);
+                    insertLast(val);
+                    break;
+                case 3:
+                    deleteFront();
+                    break;
+                case 4:
+                    deleteLast();
+                    break;
+                case 5:
+                    display();
+                    break;
+                case 6:
+                    printf("Exiting interactive Deque.\n");
+                    break;
+                default:
+                    printf("Invalid option.\n");
+            }
+        } while (opt != 6);
+    }
 
     printf("============================================================\n");
     return 0;
